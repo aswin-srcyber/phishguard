@@ -1,0 +1,140 @@
+[
+  {
+    "id": "scenario-1",
+    "title": "IT Portal Maintenance Notice",
+    "display_name": "Workplace IT",
+    "sender": "it-notice@example.com",
+    "reply_to": "it-notice@example.com",
+    "subject": "Scheduled maintenance this Saturday at 02:00 UTC",
+    "date": "Mon, 14 Dec 2026 09:15:00 +0000",
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass",
+    "link_label": "View maintenance calendar",
+    "link_url": "https://status.example.com/maintenance/dec-2026",
+    "body": "Hello everyone,\n\nOur routine quarterly server update is scheduled for Saturday from 02:00 to 03:30 UTC. No action is required from you.\n\nIf you have questions, visit the internal status page linked below or contact the service desk through the staff directory.",
+    "is_phishing": false,
+    "category": "Verified Routine Notice",
+    "key_cues": [
+      "Sender and Reply-To domains match cleanly (example.com).",
+      "SPF, DKIM, and DMARC all report pass.",
+      "Informational tone with no urgency pressure or request for credentials."
+    ],
+    "defensive_tip": "Routine notices typically link to an expected internal subdomain and do not rush you into immediate action."
+  },
+  {
+    "id": "scenario-2",
+    "title": "Urgent Account Suspension Notice",
+    "display_name": "Account Security",
+    "sender": "notice@example-portal-check.example",
+    "reply_to": "verify@mail-routing.invalid",
+    "subject": "Urgent: Your account will be suspended within 24 hours",
+    "date": "Mon, 14 Dec 2026 11:42:00 +0000",
+    "spf": "fail",
+    "dkim": "none",
+    "dmarc": "fail",
+    "link_label": "https://example-portal.org/account/verify",
+    "link_url": "http://192.0.2.45/examp1e-portal/verify-login",
+    "body": "Dear user,\n\nWe detected unusual sign-in activity. To avoid losing access immediately, confirm your account details within 24 hours using the button below.\n\nFailure to verify your account may result in permanent lock out.",
+    "is_phishing": true,
+    "category": "Social Engineering",
+    "key_cues": [
+      "Displayed link text says example-portal.org, but the actual URL uses a raw IP address over HTTP.",
+      "SPF and DMARC failed, and Reply-To points to an unrelated domain.",
+      "Creates artificial urgency (\"suspended within 24 hours\")."
+    ],
+    "defensive_tip": "Always inspect the true destination URL before clicking and navigate directly to known bookmarks for account alerts."
+  },
+  {
+    "id": "scenario-3",
+    "title": "Quarterly Design Review Agenda",
+    "display_name": "Maya Patel",
+    "sender": "maya.patel@example.org",
+    "reply_to": "maya.patel@example.org",
+    "subject": "Agenda for Thursday product design review",
+    "date": "Tue, 15 Dec 2026 14:10:00 +0000",
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass",
+    "link_label": "Open shared agenda document",
+    "link_url": "https://docs.example.org/reviews/q4-design-agenda",
+    "body": "Hi team,\n\nHere is the draft agenda for Thursday at 10:00 AM. Please add any open questions directly in the shared doc before Wednesday afternoon so we can stay on schedule.\n\nThanks,\nMaya",
+    "is_phishing": false,
+    "category": "Verified Routine Notice",
+    "key_cues": [
+      "Link domain matches the sender domain (example.org) over HTTPS.",
+      "Authentication checks (SPF, DKIM, DMARC) all pass.",
+      "Context matches normal team workflow without sensitive requests."
+    ],
+    "defensive_tip": "Consistent sender history, matching domains, and low-pressure requests are strong signs of a legitimate email."
+  },
+  {
+    "id": "scenario-4",
+    "title": "Lookalike Benefits Portal Link",
+    "display_name": "HR Benefits Desk",
+    "sender": "benefits@examp1e-corp.net",
+    "reply_to": "benefits@examp1e-corp.net",
+    "subject": "Action required: Confirm direct deposit enrollment",
+    "date": "Wed, 16 Dec 2026 08:25:00 +0000",
+    "spf": "none",
+    "dkim": "none",
+    "dmarc": "none",
+    "link_label": "Confirm benefits enrollment",
+    "link_url": "https://login.examp1e-corp.net/payroll/confirm-token",
+    "body": "Hello,\n\nBefore Friday payroll processing closes, please confirm your direct deposit preference through the updated benefits portal link below.\n\nThank you for your prompt response.",
+    "is_phishing": true,
+    "category": "Impersonation",
+    "key_cues": [
+      "Lookalike domain substitutes the digit \"1\" for the letter \"l\" (examp1e-corp.net).",
+      "No SPF, DKIM, or DMARC verification is present.",
+      "Unexpected request tied to sensitive payroll/direct-deposit changes."
+    ],
+    "defensive_tip": "Read domain names character by character for lookalike substitutions such as 1/l, 0/o, or rn/m."
+  },
+  {
+    "id": "scenario-5",
+    "title": "Billing Reply-To Mismatch",
+    "display_name": "Finance Team",
+    "sender": "billing@example.com",
+    "reply_to": "invoices@external-billing.example",
+    "subject": "Final notice: Updated invoice payment instructions",
+    "date": "Thu, 17 Dec 2026 16:04:00 +0000",
+    "spf": "pass",
+    "dkim": "fail",
+    "dmarc": "fail",
+    "link_label": "Review updated remittance form",
+    "link_url": "https://example-bank.com.notice-portal.example/reset/invoice",
+    "body": "Hi,\n\nOur primary bank details have changed for this billing cycle. Please use the updated instructions in the link below immediately to avoid late fees.\n\nReply directly to this email once processed.",
+    "is_phishing": true,
+    "category": "Email Authentication Failure",
+    "key_cues": [
+      "Reply-To redirects replies to an external domain unrelated to example.com.",
+      "DKIM and DMARC failed validation.",
+      "Subdomain tricks place a familiar name before an untrusted registered domain."
+    ],
+    "defensive_tip": "Never change payment instructions based solely on email—always verify by phone using a known contact number."
+  },
+  {
+    "id": "scenario-6",
+    "title": "Library Newsletter Digest",
+    "display_name": "Engineering Library",
+    "sender": "digest@example.net",
+    "reply_to": "digest@example.net",
+    "subject": "December reading list: Security and reliability articles",
+    "date": "Fri, 18 Dec 2026 10:30:00 +0000",
+    "spf": "pass",
+    "dkim": "pass",
+    "dmarc": "pass",
+    "link_label": "Browse December digest",
+    "link_url": "https://library.example.net/digests/2026-12",
+    "body": "Good morning,\n\nThis month we collected three short articles on defensive software architecture, TLS rotation hygiene, and readable audit logging.\n\nYou can read them whenever convenient at the link below.",
+    "is_phishing": false,
+    "category": "Verified Routine Notice",
+    "key_cues": [
+      "Clean HTTPS link matching the sender domain (example.net).",
+      "SPF, DKIM, and DMARC all report pass.",
+      "Zero pressure cues or requests for personal account data."
+    ],
+    "defensive_tip": "Checking the full registered domain from right to left quickly confirms whether a newsletter matches its expected publisher."
+  }
+]

@@ -1,0 +1,13 @@
+# PhishGuard Lab requires Python 3.9+ standard library modules only.
+# No third-party packages are required to run the analyzer, quiz, or tests.
+#
+# Standard modules used:
+# - argparse
+# - dataclasses
+# - ipaddress
+# - json
+# - pathlib
+# - re
+# - typing
+# - unittest
+# - urllib.parse
